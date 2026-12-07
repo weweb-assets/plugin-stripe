@@ -28,14 +28,14 @@
         </div>
     </wwEditorFormRow>
     <div class="mb-3 body-sm content-warning flex items-center" v-if="isStagingConfigNotSet">
-        Not set => Production keys used in staging.
+        No staging keys configured. The server uses the private production key.
     </div>
     <div class="mb-3 label-sm content-alert flex items-center" v-if="isStagingConfigBroken">
         <wwEditorIcon class="mr-1" name="warning" small />
         {{
             privateStagingApiKey
-                ? 'Private key is set but not public => Possible issues in staging.'
-                : 'Public key is set but not private => Possible issues in staging.'
+                ? 'The public staging key is missing.'
+                : 'The private staging key is missing. The server uses the private production key.'
         }}
     </div>
     <!-- EDITOR -->

@@ -18,9 +18,9 @@
     </wwEditorFormRow>
     <!-- STAGING -->
     <div class="my-3 label-sm flex items-center">Staging</div>
-    <div v-if="!hasStagingKeys" class="mb-3 label-sm content-warning flex items-center">
+    <div v-if="!settings.privateData.privateStagingApiKey" class="mb-3 label-sm content-warning flex items-center">
         <wwEditorIcon class="mr-1" name="warning" small />
-        Missing staging keys fall back to production keys.
+        If the private staging key is empty, the server uses the private production key.
     </div>
     <wwEditorFormRow label="Public API key">
         <wwEditorInputText
@@ -63,11 +63,12 @@
 export default {
     props: {
         settings: { type: Object, required: true },
+        plugin: { type: Object, default: null },
     },
     emits: ['update:settings'],
     methods: {
         reloadPlugin() {
-            this.plugin.load(
+            this.plugin?.load?.(
                 this.settings.publicData.publicTestApiKey ||
                     this.settings.publicData.publicStagingApiKey ||
                     this.settings.publicData.publicApiKey
@@ -114,11 +115,6 @@ export default {
                 ...this.settings,
                 privateData: { ...this.settings.privateData, privateTestApiKey },
             });
-        },
-    },
-    computed: {
-        hasStagingKeys() {
-            return this.settings.publicData.publicStagingApiKey && this.settings.privateData.privateStagingApiKey;
         },
     },
 };
