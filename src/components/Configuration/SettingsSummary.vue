@@ -28,14 +28,14 @@
         </div>
     </wwEditorFormRow>
     <div class="mb-3 body-sm content-warning flex items-center" v-if="isStagingConfigNotSet">
-        Not set => Production keys used in staging.
+        No staging keys configured. The server uses the private production key.
     </div>
     <div class="mb-3 label-sm content-alert flex items-center" v-if="isStagingConfigBroken">
         <wwEditorIcon class="mr-1" name="warning" small />
         {{
             privateStagingApiKey
-                ? 'Private key is set but not public => Possible issues in staging.'
-                : 'Public key is set but not private => Possible issues in staging.'
+                ? 'The public staging key is missing.'
+                : 'The private staging key is missing. The server uses the private production key.'
         }}
     </div>
     <!-- EDITOR -->
@@ -52,15 +52,12 @@
         </div>
     </wwEditorFormRow>
     <div class="mb-3 body-sm content-warning flex items-center" v-if="isEditorConfigNotSet">
-        Not set => Production keys used in the editor.
+        Add both test keys to use Stripe in editor preview.
     </div>
     <div class="mb-3 label-sm content-alert flex items-center" v-if="isEditorConfigBroken">
         <wwEditorIcon class="mr-1" name="warning" small />
-        {{
-            privateTestApiKey
-                ? 'Private key is set but not public => Possible issues in editor.'
-                : 'Public key is set but not private => Possible issues in editor.'
-        }}
+        {{ privateTestApiKey ? 'Add the public test key' : 'Add the private test key' }} to use Stripe in editor
+        preview.
     </div>
 </template>
 
