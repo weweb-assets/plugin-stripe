@@ -40,7 +40,7 @@
     <!-- EDITOR -->
     <div class="my-3 label-sm flex items-center">Editor</div>
     <p class="mb-3 label-sm content-secondary">
-        Use both Editor test keys for Stripe workflows in Preview.
+        Preview uses these test keys when both are set, and the production keys otherwise.
     </p>
     <wwEditorFormRow label="Public API key">
         <wwEditorInputText

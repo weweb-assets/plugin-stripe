@@ -52,12 +52,12 @@
         </div>
     </wwEditorFormRow>
     <div class="mb-3 body-sm content-warning flex items-center" v-if="isEditorConfigNotSet">
-        Add both test keys to use Stripe in editor preview.
+        Not set => Production keys used in the editor.
     </div>
     <div class="mb-3 label-sm content-alert flex items-center" v-if="isEditorConfigBroken">
         <wwEditorIcon class="mr-1" name="warning" small />
-        {{ privateTestApiKey ? 'Add the public test key' : 'Add the private test key' }} to use Stripe in editor
-        preview.
+        {{ privateTestApiKey ? 'Add the public test key' : 'Add the private test key' }}. Until then, the editor uses
+        the production keys.
     </div>
 </template>
 
