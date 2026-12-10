@@ -1,8 +1,4 @@
 <template>
-    <div v-if="!isEveryKeysSet" class="mb-3 label-sm content-warning flex items-center">
-        <wwEditorIcon class="mr-1" name="warning" small />
-        STAGING and EDITOR use PRODUCTION keys if empty
-    </div>
     <!-- PROD -->
     <div class="my-3 label-sm flex items-center">Production</div>
     <wwEditorFormRow required label="Public API key">
@@ -22,6 +18,10 @@
     </wwEditorFormRow>
     <!-- STAGING -->
     <div class="my-3 label-sm flex items-center">Staging</div>
+    <div v-if="!settings.privateData.privateStagingApiKey" class="mb-3 label-sm content-warning flex items-center">
+        <wwEditorIcon class="mr-1" name="warning" small />
+        If the private staging key is empty, the server uses the private production key.
+    </div>
     <wwEditorFormRow label="Public API key">
         <wwEditorInputText
             placeholder="pk_test_********"
@@ -39,6 +39,9 @@
     </wwEditorFormRow>
     <!-- EDITOR -->
     <div class="my-3 label-sm flex items-center">Editor</div>
+    <p class="mb-3 label-sm content-secondary">
+        Preview uses these test keys when both are set, and the production keys otherwise.
+    </p>
     <wwEditorFormRow label="Public API key">
         <wwEditorInputText
             placeholder="pk_test_********"
@@ -60,11 +63,12 @@
 export default {
     props: {
         settings: { type: Object, required: true },
+        plugin: { type: Object, default: null },
     },
     emits: ['update:settings'],
     methods: {
         reloadPlugin() {
-            this.plugin.load(
+            this.plugin?.load?.(
                 this.settings.publicData.publicTestApiKey ||
                     this.settings.publicData.publicStagingApiKey ||
                     this.settings.publicData.publicApiKey
@@ -111,18 +115,6 @@ export default {
                 ...this.settings,
                 privateData: { ...this.settings.privateData, privateTestApiKey },
             });
-        },
-    },
-    computed: {
-        isEveryKeysSet() {
-            return (
-                this.settings.publicData.publicApiKey &&
-                this.settings.privateData.privateApiKey &&
-                this.settings.publicData.publicStagingApiKey &&
-                this.settings.privateData.privateStagingApiKey &&
-                this.settings.publicData.publicTestApiKey &&
-                this.settings.privateData.privateTestApiKey
-            );
         },
     },
 };
